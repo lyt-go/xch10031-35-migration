@@ -75,3 +75,32 @@ npm run dev
 - 各模块的校验和状态流转位于对应的服务文件中。
 - 列表接口统一返回 `{ items, total, page, size }`，动作接口统一返回 `{ ok, message }`。
 - 状态流转只允许在 `app/services` 里改，路由层不做业务判断。
+
+## 经费存量迁移与恢复结算核销（专项）
+
+经费支出存量中「元 / 万元 / 备注」并存的实际支出，以及灾后恢复阶段已签发、
+带旧号和签收结果的结算凭条，统一迁移到整数元口径，供财务在恢复阶段确认付款时
+按同一口径追查核销金额依据。
+
+- 归一引擎 `app/services/fund_amount.py`：`3万元` 与 `30000元` 归一为同一
+  整数 `30000`；原文（`raw_amount_text`）与旧号、旧签收结果始终保留。
+  含预估/约算（预估、约、暂定…）、币种不清或外币、金额范围（`3万～5万元`）、
+  无法解析、换算后非整数元等文字一律判为 `review`，只进审核队列，
+  不生成可支付金额；审核员在 `POST /api/fund-migration/reviews/{id}/resolve`
+  确认整数元后才可核销。
+- 领域服务 `app/services/fund_migration.py` + 仓库 `fund_migration_store.py`：
+  迁移按稳定 `source_key` 可重跑且不写回执/扣账；核销入口
+  `POST /api/fund-migration/writeoff` 对同一旧凭条只出一张回执、一笔扣账
+  （进程锁 + `fm_receipts.voucher_no` / `fm_ledger.idem_key` 唯一约束 +
+  客户端幂等键），重复提交返回原回执；扣账回写 `fund_expend` 经费条目
+  （`spent_amount_yuan` / `balance_amount_yuan` / `payment_records`）。
+- 按阶段号（示例 `RH-2026-09`）通过 `GET /api/fund-migration/history`
+  查看迁移批次、迁移记录、审核、回执与财务扣账时间线；兼容别名挂在
+  `/api/rehab_plan/*` 与 `/api/fund_expend/migration/*`。
+- 前端在「灾后恢复」页（`/rehab_plan`）嵌入恢复核销控制台
+  （`FundMigrationPanel.vue`，提交/迁移/审核/回执/历史），在「经费支出」页
+  （`/fund_expend`）嵌入财务视角的迁移与扣账历史。
+- 端到端核对脚本与证据见 `verification/README.md`：
+  `scripts/selfcheck_migration.py`（51 项逻辑/并发自检）与
+  `scripts/run_recovery_scenario.py`（北沟 3 万元挂起首提→重发→估算试办
+  的 44 项场景断言，含直读 SQLite 核对）。

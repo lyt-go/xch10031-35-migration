@@ -1,0 +1,261 @@
+{
+  "db": "/tmp/fm-selfcheck-07t8b2ww/selfcheck.sqlite3",
+  "checks": [
+    {
+      "name": "归一 '3万元' == 30000",
+      "passed": true,
+      "detail": "status=exact amount=30000 issues=[]"
+    },
+    {
+      "name": "归一 '30000元' == 30000",
+      "passed": true,
+      "detail": "status=exact amount=30000 issues=[]"
+    },
+    {
+      "name": "归一 '30,000元' == 30000",
+      "passed": true,
+      "detail": "status=exact amount=30000 issues=[]"
+    },
+    {
+      "name": "归一 '3万' == 30000",
+      "passed": true,
+      "detail": "status=exact amount=30000 issues=[]"
+    },
+    {
+      "name": "归一 '5万元' == 50000",
+      "passed": true,
+      "detail": "status=exact amount=50000 issues=[]"
+    },
+    {
+      "name": "归一 '12000元' == 12000",
+      "passed": true,
+      "detail": "status=exact amount=12000 issues=[]"
+    },
+    {
+      "name": "归一 '100000' == 100000",
+      "passed": true,
+      "detail": "status=exact amount=100000 issues=[]"
+    },
+    {
+      "name": "归一 '叁万元' == 30000",
+      "passed": true,
+      "detail": "status=exact amount=30000 issues=[]"
+    },
+    {
+      "name": "3万元 与 30000元 等价",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "审核分流 '预估2.8万元' 含 ESTIMATE_MARKER",
+      "passed": true,
+      "detail": "issues=['ESTIMATE_MARKER']"
+    },
+    {
+      "name": "审核分流 '约3万元' 含 ESTIMATE_MARKER",
+      "passed": true,
+      "detail": "issues=['ESTIMATE_MARKER']"
+    },
+    {
+      "name": "审核分流 '3万～5万元' 含 AMOUNT_RANGE",
+      "passed": true,
+      "detail": "issues=['AMOUNT_RANGE']"
+    },
+    {
+      "name": "审核分流 '30000元（币种待确认）' 含 CURRENCY_UNCLEAR",
+      "passed": true,
+      "detail": "issues=['CURRENCY_UNCLEAR']"
+    },
+    {
+      "name": "审核分流 '$4,200' 含 CURRENCY_UNCLEAR",
+      "passed": true,
+      "detail": "issues=['CURRENCY_UNCLEAR']"
+    },
+    {
+      "name": "审核分流 '1.23456万元' 含 NON_INTEGER_YUAN",
+      "passed": true,
+      "detail": "issues=['NON_INTEGER_YUAN']"
+    },
+    {
+      "name": "首次迁移扫描21条",
+      "passed": true,
+      "detail": "{\"scanned\": 21, \"exact\": 18, \"review\": 3, \"inserted\": 21, \"updated\": 0, \"review_items\": 3}"
+    },
+    {
+      "name": "首次迁移明确18条",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "首次迁移转审核3条",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "北沟旧凭条归一30000",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "旧号签收结果保留",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "迁移后无回执",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "迁移后无扣账",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "首次核销出回执",
+      "passed": true,
+      "detail": "核销成功：旧凭条 BG-JJ-2026-03 原文「3万元」归一为 30000元，已出具恢复核销回执 HX-RH202609-0001，财务端扣账 30000元（仅一次）"
+    },
+    {
+      "name": "回执金额30000且保留旧原文",
+      "passed": true,
+      "detail": "HX-RH202609-0001"
+    },
+    {
+      "name": "同请求重发返回原回执",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "30000元跨格式重发返回同一回执",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "北沟凭条回执仅1张",
+      "passed": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "北沟凭条扣账仅1笔30000",
+      "passed": true,
+      "detail": "[{\"id\": 1, \"idem_key\": \"deduct:BG-JJ-2026-03:30000\", \"receipt_no\": \"HX-RH202609-0001\", \"voucher_no\": \"BG-JJ-2026-03\", \"fund_entry_id\": 4, \"stage_no\": \"RH-2026-09\", \"amount_yuan\": 30000, \"event_type\": \"writeoff_deduct\", \"balance_after_yuan\": 70000, \"note\": \"恢复结算核销 HX-RH202609-0001 一次扣账\", \"created_at\": \"2026-12-05 20:31:47\"}]"
+    },
+    {
+      "name": "经费条目4累计支出30000/余额70000",
+      "passed": true,
+      "detail": "已支出=30000元"
+    },
+    {
+      "name": "估算款转审核无回执",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "待审核队列含3条迁移审核+1条试办合并",
+      "passed": true,
+      "detail": "pending=[('BG-JJ-2026-07', '预估2.8万元'), ('RH-JJ-2026-08', '3万～5万元'), ('RH-JJ-2026-09', '30000元（币种待确认）')]"
+    },
+    {
+      "name": "估算款未产生扣账",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "审核确认28000",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "含预估原文再次提交不覆盖复核结论",
+      "passed": true,
+      "detail": "该旧款的歧义金额已经审核复核确认为 28000元；请使用确认后的整数元金额提交核销，本次歧义原文不生成支付金额"
+    },
+    {
+      "name": "按复核确认整数金额核销成功",
+      "passed": true,
+      "detail": "核销成功：旧凭条 BG-JJ-2026-07 原文「预估2.8万元」归一为 28000元，已出具恢复核销回执 HX-RH202609-0002，财务端扣账 28000元（仅一次）"
+    },
+    {
+      "name": "北沟条目二次扣账后余额42000",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "并发提交无异常",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "并发8提交仅1张回执",
+      "passed": true,
+      "detail": "receipts=1 nos={'HX-RH202609-0003'}"
+    },
+    {
+      "name": "并发8提交仅1笔扣账12000",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "并发响应同回执号",
+      "passed": true,
+      "detail": "states=['already_written_off', 'already_written_off', 'already_written_off', 'already_written_off', 'already_written_off', 'already_written_off', 'already_written_off', 'receipt_issued']"
+    },
+    {
+      "name": "客户端幂等键首次出回执",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "客户端幂等键重发返回同一响应",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "幂等凭条仅1笔扣账",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "重跑迁移扫描数不变",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "重跑迁移不新增回执",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "重跑迁移不新增扣账",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "重跑后北沟已核销记录仍为30000/written_off",
+      "passed": true,
+      "detail": "state=written_off amount=30000"
+    },
+    {
+      "name": "重跑后审核确认并核销的28000不被预估原文冲回",
+      "passed": true,
+      "detail": "state=written_off amount=28000 parse=exact"
+    },
+    {
+      "name": "重跑不产生台账文本污染的新审核项",
+      "passed": true,
+      "detail": "pending=['RH-JJ-2026-08', 'RH-JJ-2026-09']"
+    },
+    {
+      "name": "阶段历史含迁移/回执/扣账/审核",
+      "passed": true,
+      "detail": "kinds=['ledger_deduction', 'migration_batch', 'migration_record', 'receipt', 'review'] summary={'migration_batches': 3, 'migration_records': 23, 'review_pending': 2, 'receipts': 4, 'deduction_events': 4, 'deducted_total_yuan': 76600, 'receipt_total_yuan': 76600}"
+    },
+    {
+      "name": "阶段扣账总额=30000+28000+12000+6600=76600",
+      "passed": true,
+      "detail": "total=76600"
+    }
+  ],
+  "failures": []
+}

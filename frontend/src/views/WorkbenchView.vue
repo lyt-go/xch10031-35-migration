@@ -15,6 +15,9 @@
       </div>
     </header>
 
+    <FundMigrationPanel v-if="meta.key === 'rehab_plan'" mode="recovery" />
+    <FundMigrationPanel v-else-if="meta.key === 'fund_expend'" mode="finance" />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -103,6 +106,7 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/backend-service'
+import FundMigrationPanel from '@/views/FundMigrationPanel.vue'
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()
